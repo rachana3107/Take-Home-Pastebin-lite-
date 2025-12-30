@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pastebin-Lite
 
-## Getting Started
+A simple Pastebin-like application built with Next.js and Vercel KV.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Create text pastes with optional time-to-live (TTL) and view count limits
+- Shareable URLs for viewing pastes
+- Automatic expiration based on constraints
+- Safe HTML rendering to prevent script execution
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Persistence Layer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This application uses **Vercel KV** (Redis-compatible) for data persistence. Vercel KV provides a serverless Redis solution that survives across requests in serverless environments.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to Run Locally
 
-## Learn More
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Set up environment variables:
+   - Create a `.env.local` file in the root directory
+   - Add your Vercel KV connection string (for local development, you can use a local Redis instance or Vercel's KV)
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This app is designed to be deployed on Vercel:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push your code to a Git repository
+2. Connect the repository to Vercel
+3. Add Vercel KV to your project in the Vercel dashboard
+4. Deploy
 
-## Deploy on Vercel
+## API Endpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `GET /api/healthz` - Health check
+- `POST /api/pastes` - Create a new paste
+- `GET /api/pastes/:id` - Fetch a paste (API)
+- `GET /p/:id` - View a paste (HTML)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Testing
+
+For deterministic expiry testing, set the environment variable `TEST_MODE=1` and include the `x-test-now-ms` header with the desired timestamp in milliseconds.
